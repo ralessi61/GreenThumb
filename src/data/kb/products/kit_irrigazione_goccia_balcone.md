@@ -1,0 +1,11 @@
+# Scheda Prodotto: Kit Irrigazione a Goccia Automatico per Balcone (fino a 20 vasi)
+- **Codice SKU**: GT-IRR-601
+- **Categoria**: Irrigazione
+- **Prezzo**: 49.90 EUR (Spedizione Gratuita inclusa poiché ordine >= 49.00 EUR)
+- **Capacità**: Progettato per irrigare automaticamente **fino a 20 vasi o fioriere** su balconi e terrazzi.
+- **Contenuto della confezione**:
+  - 1x **Centralina elettronica programmabile a batteria** (2x AA alcaline, non incluse) con attacco rapido per rubinetto standard da 3/4" e filtro metallico integrato (programmazione frequenza da ogni 6 ore a ogni 7 giorni, durata da 1 a 120 minuti).
+  - 1x Riduttore di pressione stabilizzato a 1.5 bar.
+  - 20 metri di tubo collettore principale da 16 mm + 15 metri di microtubo capillare da 4x6 mm.
+  - **20x Gocciolatori autocompensanti da 2 litri/ora** con picchetto + 15 raccordi a T, 5 tappi di fine linea e fustella foratubo.
+- **Garanzia**: 2 anni sulla centralina elettronica.

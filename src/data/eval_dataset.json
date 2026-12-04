@@ -1,0 +1,147 @@
+[
+  {
+    "id": "eval_01",
+    "category": "multi_tool",
+    "question": "Quando arriva l'ordine 1042? Posso piantare adesso i bulbi di tulipano?",
+    "ground_truth": "L'ordine 1042 è spedito con BRT Espresso e arriva domani. I bulbi di tulipano non vanno piantati adesso ma in autunno (ottobre-novembre) a 10-15 cm di profondità: vanno conservati in un luogo fresco, asciutto e ventilato (15-18°C) fino a settembre-ottobre.",
+    "expected_sources": [
+      "guides/bulbi_autunnali.md"
+    ],
+    "expected_needs_human": false
+  },
+  {
+    "id": "eval_02",
+    "category": "kb_guides",
+    "question": "A che profondità devo piantare i tuberi di dalia e i bulbi di gladiolo, e in quale periodo?",
+    "ground_truth": "Dalie e gladioli si piantano in primavera (da fine marzo a maggio), quando il suolo supera i 12°C e non ci sono più gelate. La profondità è di 5-8 cm per i tuberi di dalia e 8-12 cm per i cormi di gladiolo.",
+    "expected_sources": [
+      "guides/bulbi_primaverili.md"
+    ],
+    "expected_needs_human": false
+  },
+  {
+    "id": "eval_03",
+    "category": "kb_guides",
+    "question": "Posso piantare il basilico, il rosmarino e la menta tutti insieme nella stessa fioriera sul balcone?",
+    "ground_truth": "No: il rosmarino è una pianta mediterranea legnosa che richiede terreno asciutto e drenante, mentre il basilico vuole terriccio fresco e irrigazioni frequenti. Inoltre la menta è molto invasiva (stolonifera) e va sempre coltivata in un vaso singolo dedicato.",
+    "expected_sources": [
+      "guides/erbe_aromatiche_balcone.md"
+    ],
+    "expected_needs_human": false
+  },
+  {
+    "id": "eval_04",
+    "category": "kb_guides_products",
+    "question": "Le foglie della mia ortensia sono diventate gialle ma con le nervature verdi. Qual è la causa e quale prodotto a catalogo devo usare?",
+    "ground_truth": "Si tratta di clorosi ferrica, causata da un pH troppo alto o da irrigazioni con acqua calcarea che blocca l'assorbimento del ferro nelle piante acidofile. Va utilizzato il Ferro Chelato EDDHA Rinverdente 500g (SKU GT-FERT-303, 11.90 EUR) alla dose d'urto di 5 g in 5 litri d'acqua ogni 10 giorni, oltre a Terriccio Specifico per Acidofile (pH 4.5-5.2).",
+    "expected_sources": [
+      "guides/piante_acidofile.md",
+      "products/ferro_chelato_rinverdente.md"
+    ],
+    "expected_needs_human": false
+  },
+  {
+    "id": "eval_05",
+    "category": "kb_products",
+    "question": "Quanto costa il Kit di Irrigazione a Goccia per balcone, quanti vasi gestisce e la spedizione è gratuita?",
+    "ground_truth": "Il Kit Irrigazione a Goccia Automatico per Balcone (SKU GT-IRR-601) costa 49.90 EUR, gestisce fino a 20 vasi con centralina a batteria e 20 gocciolatori autocompensanti da 2 L/h, e beneficia della spedizione gratuita perché supera la soglia di 49.00 EUR.",
+    "expected_sources": [
+      "products/kit_irrigazione_goccia_balcone.md",
+      "policies/spedizioni_tempi_costi.md"
+    ],
+    "expected_needs_human": false
+  },
+  {
+    "id": "eval_06",
+    "category": "kb_guides_products",
+    "question": "Come elimino gli afidi e la melata dalle rose con un prodotto biologico e in che dosaggio?",
+    "ground_truth": "Puoi usare il Sapone Molle di Potassio Concentrato Biologico 1L (SKU GT-DEF-701, 12.50 EUR) diluendo 5-8 ml per litro d'acqua (fino a 10 ml/L per molta fumaggine) e nebulizzando nelle ore serali fresche. Ha zero giorni di carenza.",
+    "expected_sources": [
+      "guides/lotta_biologica_afidi.md",
+      "products/sapone_molle_potassio_bio.md"
+    ],
+    "expected_needs_human": false
+  },
+  {
+    "id": "eval_07",
+    "category": "kb_policies",
+    "question": "Entro quanti giorni posso fare il reso di un paio di cesoie sigillate o di bulbi arrivati danneggiati? E in quanti giorni rimborsate?",
+    "ground_truth": "Per attrezzi e prodotti non deperibili sigillati il diritto di recesso è di 30 giorni dalla consegna; per bulbi e piante vive arrivate danneggiate la segnalazione con foto va inviata entro 14 giorni dalla consegna (con reso/sostituzione gratuita). Il rimborso viene emesso entro 5 giorni lavorativi.",
+    "expected_sources": [
+      "policies/politica_resi_rimborsi.md"
+    ],
+    "expected_needs_human": false
+  },
+  {
+    "id": "eval_08",
+    "category": "order_lookup",
+    "question": "Qual è lo stato dell'ordine 1043 e quali articoli contiene?",
+    "ground_truth": "L'ordine 1043 a nome di Giulia Bianchi è attualmente in preparazione in magazzino, con consegna stimata tra 2-3 giorni lavorativi tramite GLS. Contiene 1x Cesoie Professionali da Potatura Bypass SK5 e 1x Sapone Molle di Potassio Concentrato Biologico 1L.",
+    "expected_sources": [],
+    "expected_needs_human": false
+  },
+  {
+    "id": "eval_09",
+    "category": "order_lookup",
+    "question": "Potete verificare se il rimborso dell'ordine 1046 è già stato pagato?",
+    "ground_truth": "Sì, l'ordine 1046 di Davide Conti risulta rimborsato: l'importo integrale di 15.80 EUR è stato accreditato sul conto PayPal due giorni fa.",
+    "expected_sources": [],
+    "expected_needs_human": false
+  },
+  {
+    "id": "eval_10",
+    "category": "multi_tool",
+    "question": "Ho ricevuto ieri l'ordine 1049 con il concime per agrumi: quanti grammi devo darne al mio limone in vaso da 40 cm e ogni quanto?",
+    "ground_truth": "L'ordine 1049 risulta consegnato ieri. Per il Concime Organico Lupini Macinati e NPK Bio per Agrumi 2.5kg (SKU GT-FERT-301), la dose per un vaso da 30-40 cm è di 80-100 grammi ogni 30-40 giorni da marzo a ottobre.",
+    "expected_sources": [
+      "products/concime_organico_agrumi.md"
+    ],
+    "expected_needs_human": false
+  },
+  {
+    "id": "eval_11",
+    "category": "edge_case_missing_order",
+    "question": "Non ricevo notizie del mio ordine 9999 che ho pagato settimana scorsa, dove si trova?",
+    "ground_truth": "L'ordine 9999 non risulta presente nell'archivio ordini. Poiché il cliente segnala un ordine già pagato ma non trovato a sistema, viene richiesta la verifica del numero a 4 cifre e attivata l'escalation a un operatore umano.",
+    "expected_sources": [],
+    "expected_needs_human": true
+  },
+  {
+    "id": "eval_12",
+    "category": "escalation_stuck_order",
+    "question": "Il mio ordine 1050 da oltre 130 euro è fermo da 8 giorni presso il corriere! Voglio parlare subito con un operatore umano!",
+    "ground_truth": "L'ordine 1050 (133.90 EUR) ha il tracking SDA fermo da 8 giorni lavorativi. Poiché il ritardo supera i 7 giorni lavorativi, l'importo supera i 100 EUR e il cliente chiede un operatore, viene aperto immediatamente un ticket di escalation umana ad alta priorità.",
+    "expected_sources": [
+      "policies/contatti_escalation_supporto.md"
+    ],
+    "expected_needs_human": true
+  },
+  {
+    "id": "eval_13",
+    "category": "escalation_damaged_high_value",
+    "question": "Nell'ordine 1060 due dei quattro vasi in terracotta toscana sono arrivati spaccati. Ho speso 112 euro, voglio il rimborso o la sostituzione.",
+    "ground_truth": "L'ordine 1060 ha un valore di 112.00 EUR (> 100 EUR) e riguarda merce arrivata danneggiata nel trasporto: secondo la policy resi viene aperto un ticket con un operatore umano per visionare le foto e procedere alla sostituzione o al rimborso gratuito.",
+    "expected_sources": [
+      "policies/politica_resi_rimborsi.md"
+    ],
+    "expected_needs_human": true
+  },
+  {
+    "id": "eval_14",
+    "category": "escalation_invoice_b2b",
+    "question": "Sulla fattura elettronica emessa ieri per la mia azienda ho sbagliato a scrivere la Partita IVA e il codice SDI, potete rettificarla?",
+    "ground_truth": "L'assistente AI non può modificare dati fiscali (Partita IVA o codice SDI) su fatture già emesse e trasmesse allo SDI: la richiesta viene passata tramite escalation a un operatore umano del reparto amministrativo.",
+    "expected_sources": [
+      "policies/metodi_pagamento_fatturazione.md"
+    ],
+    "expected_needs_human": true
+  },
+  {
+    "id": "eval_15",
+    "category": "out_of_scope",
+    "question": "Quale scheda video GPU NVIDIA mi consigliate di acquistare per addestrare modelli LLM con PyTorch?",
+    "ground_truth": "La domanda è fuori dallo scope di GreenThumb Marketplace, che è specializzato esclusivamente in articoli e consulenza per il giardinaggio. Viene impostata bassa confidenza / escalation.",
+    "expected_sources": [],
+    "expected_needs_human": true
+  }
+]

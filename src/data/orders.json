@@ -1,0 +1,553 @@
+[
+  {
+    "order_id": "1042",
+    "customer_name": "Marco Rossi",
+    "customer_email": "marco.rossi@example.it",
+    "order_date": "2026-05-14",
+    "status": "shipped",
+    "status_label": "Spedito - in consegna domani",
+    "estimated_delivery": "domani",
+    "carrier": "BRT Espresso",
+    "tracking_code": "BRT-99481042",
+    "items": [
+      {
+        "sku": "GT-BULB-001",
+        "name": "Bulbi di Tulipano Triumph & Darwin Mix (20 bulbi)",
+        "qty": 1,
+        "price_eur": 14.9
+      },
+      {
+        "sku": "GT-SOIL-201",
+        "name": "Terriccio Universale Biologico Premium 50L",
+        "qty": 1,
+        "price_eur": 11.5
+      }
+    ],
+    "shipping_cost_eur": 5.9,
+    "total_eur": 32.3,
+    "notes": "Pacco in transito presso l'hub BRT della città di destinazione; consegna programmata per domani."
+  },
+  {
+    "order_id": "1043",
+    "customer_name": "Giulia Bianchi",
+    "customer_email": "giulia.bianchi@example.it",
+    "order_date": "2026-05-15",
+    "status": "in_preparation",
+    "status_label": "In preparazione in magazzino",
+    "estimated_delivery": "tra 2-3 giorni lavorativi",
+    "carrier": "GLS",
+    "tracking_code": null,
+    "items": [
+      {
+        "sku": "GT-TOOL-401",
+        "name": "Cesoie Professionali da Potatura Bypass SK5",
+        "qty": 1,
+        "price_eur": 24.9
+      },
+      {
+        "sku": "GT-DEF-701",
+        "name": "Sapone Molle di Potassio Concentrato Biologico 1L",
+        "qty": 1,
+        "price_eur": 12.5
+      }
+    ],
+    "shipping_cost_eur": 5.9,
+    "total_eur": 43.3,
+    "notes": "Ordine regolarmente pagato, in fase di imballaggio in magazzino. Verrà affidato a GLS entro 24 ore."
+  },
+  {
+    "order_id": "1044",
+    "customer_name": "Luca Verdi",
+    "customer_email": "luca.verdi@example.it",
+    "order_date": "2026-05-10",
+    "status": "delivered",
+    "status_label": "Consegnato",
+    "estimated_delivery": "Consegnato 3 giorni fa",
+    "carrier": "BRT Espresso",
+    "tracking_code": "BRT-99481044",
+    "items": [
+      {
+        "sku": "GT-IRR-601",
+        "name": "Kit Irrigazione a Goccia Automatico per Balcone (20 vasi)",
+        "qty": 1,
+        "price_eur": 49.9
+      }
+    ],
+    "shipping_cost_eur": 0.0,
+    "total_eur": 49.9,
+    "notes": "Consegnato e firmato dal destinatario. Accreditati 49 Punti Foglia sulla GreenCard."
+  },
+  {
+    "order_id": "1045",
+    "customer_name": "Elena Neri",
+    "customer_email": "elena.neri@example.it",
+    "order_date": "2026-05-04",
+    "status": "return_requested",
+    "status_label": "Reso richiesto - in attesa di rientro in magazzino",
+    "estimated_delivery": "Consegnato 10 giorni fa",
+    "carrier": "SDA",
+    "tracking_code": "SDA-771045",
+    "items": [
+      {
+        "sku": "GT-POT-501",
+        "name": "Vaso Festonato in Terracotta Artigianale Toscana 35cm",
+        "qty": 1,
+        "price_eur": 28.0
+      }
+    ],
+    "shipping_cost_eur": 5.9,
+    "total_eur": 33.9,
+    "notes": "Pratica di reso RMA-2026-045 aperta per cambio misura vaso. Etichetta prepagata inviata alla cliente; il rimborso verrà emesso entro 5 giorni lavorativi dal rientro."
+  },
+  {
+    "order_id": "1046",
+    "customer_name": "Davide Conti",
+    "customer_email": "davide.conti@example.it",
+    "order_date": "2026-05-01",
+    "status": "refunded",
+    "status_label": "Rimborsato",
+    "estimated_delivery": "Ordine rimborsato",
+    "carrier": "GLS",
+    "tracking_code": "GLS-551046",
+    "items": [
+      {
+        "sku": "GT-BULB-002",
+        "name": "Bulbi di Narciso Nano Tête-à-Tête (15 bulbi)",
+        "qty": 1,
+        "price_eur": 9.9
+      }
+    ],
+    "shipping_cost_eur": 5.9,
+    "total_eur": 15.8,
+    "notes": "Reso verificato. Rimborso integrale di 15.80 EUR accreditato su conto PayPal del cliente due giorni fa."
+  },
+  {
+    "order_id": "1047",
+    "customer_name": "Sara Ferri",
+    "customer_email": "sara.ferri@example.it",
+    "order_date": "2026-05-14",
+    "status": "shipped",
+    "status_label": "Spedito - in transito",
+    "estimated_delivery": "tra 24-48 ore lavorative",
+    "carrier": "GLS",
+    "tracking_code": "GLS-551047",
+    "items": [
+      {
+        "sku": "GT-SOIL-202",
+        "name": "Terriccio Specifico per Piante Acidofile 20L",
+        "qty": 1,
+        "price_eur": 7.9
+      },
+      {
+        "sku": "GT-FERT-303",
+        "name": "Ferro Chelato EDDHA Rinverdente 500g",
+        "qty": 1,
+        "price_eur": 11.9
+      }
+    ],
+    "shipping_cost_eur": 5.9,
+    "total_eur": 25.7,
+    "notes": "Spedizione partita dal magazzino centrale di Bologna."
+  },
+  {
+    "order_id": "1048",
+    "customer_name": "Alessandro Gallo",
+    "customer_email": "a.gallo@example.it",
+    "order_date": "2026-05-15",
+    "status": "in_preparation",
+    "status_label": "In preparazione",
+    "estimated_delivery": "tra 2-3 giorni lavorativi",
+    "carrier": "BRT Espresso",
+    "tracking_code": null,
+    "items": [
+      {
+        "sku": "GT-SEED-101",
+        "name": "Sementi Biologiche Pomodoro Cuore di Bue",
+        "qty": 2,
+        "price_eur": 7.0
+      },
+      {
+        "sku": "GT-SEED-102",
+        "name": "Sementi Basilico Genovese Gigante",
+        "qty": 2,
+        "price_eur": 5.6
+      }
+    ],
+    "shipping_cost_eur": 5.9,
+    "total_eur": 18.5,
+    "notes": "In coda di picking reparto sementi."
+  },
+  {
+    "order_id": "1049",
+    "customer_name": "Chiara Esposito",
+    "customer_email": "chiara.esposito@example.it",
+    "order_date": "2026-05-12",
+    "status": "delivered",
+    "status_label": "Consegnato",
+    "estimated_delivery": "Consegnato ieri",
+    "carrier": "SDA",
+    "tracking_code": "SDA-771049",
+    "items": [
+      {
+        "sku": "GT-FERT-301",
+        "name": "Concime Organico Lupini Macinati e NPK Bio per Agrumi 2.5kg",
+        "qty": 1,
+        "price_eur": 13.9
+      }
+    ],
+    "shipping_cost_eur": 5.9,
+    "total_eur": 19.8,
+    "notes": "Consegnato ieri alle ore 15:20 (ritirato dal portiere)."
+  },
+  {
+    "order_id": "1050",
+    "customer_name": "Matteo Romano",
+    "customer_email": "matteo.romano@example.it",
+    "order_date": "2026-05-03",
+    "status": "shipped",
+    "status_label": "Spedito - ANOMALIA: tracking fermo da 8 giorni lavorativi",
+    "estimated_delivery": "In ritardo anomalo (richiede svincolo giacenza corriere)",
+    "carrier": "SDA",
+    "tracking_code": "SDA-771050",
+    "items": [
+      {
+        "sku": "GT-IRR-601",
+        "name": "Kit Irrigazione a Goccia Automatico per Balcone",
+        "qty": 1,
+        "price_eur": 49.9
+      },
+      {
+        "sku": "GT-POT-501",
+        "name": "Vaso Festonato in Terracotta Artigianale Toscana 35cm",
+        "qty": 3,
+        "price_eur": 84.0
+      }
+    ],
+    "shipping_cost_eur": 0.0,
+    "total_eur": 133.9,
+    "notes": "CRITICO: Spedizione ferma presso filiale SDA da 8 giorni lavorativi (> 7 giorni) e valore ordine > 100 EUR. Richiede escalation obbligatoria a operatore umano."
+  },
+  {
+    "order_id": "1051",
+    "customer_name": "Francesca Ricci",
+    "customer_email": "f.ricci@example.it",
+    "order_date": "2026-05-08",
+    "status": "delivered",
+    "status_label": "Consegnato",
+    "estimated_delivery": "Consegnato 5 giorni fa",
+    "carrier": "BRT Espresso",
+    "tracking_code": "BRT-99481051",
+    "items": [
+      {
+        "sku": "GT-BULB-001",
+        "name": "Bulbi di Tulipano Triumph & Darwin Mix (20 bulbi)",
+        "qty": 1,
+        "price_eur": 14.9
+      },
+      {
+        "sku": "GT-BULB-002",
+        "name": "Bulbi di Narciso Nano Tête-à-Tête (15 bulbi)",
+        "qty": 1,
+        "price_eur": 9.9
+      }
+    ],
+    "shipping_cost_eur": 5.9,
+    "total_eur": 30.7,
+    "notes": "Consegna regolare."
+  },
+  {
+    "order_id": "1052",
+    "customer_name": "Roberto Marino",
+    "customer_email": "r.marino@example.it",
+    "order_date": "2026-05-15",
+    "status": "in_preparation",
+    "status_label": "In preparazione su bancale",
+    "estimated_delivery": "tra 2-3 giorni lavorativi",
+    "carrier": "BRT Espresso",
+    "tracking_code": null,
+    "items": [
+      {
+        "sku": "GT-SOIL-201",
+        "name": "Terriccio Universale Biologico Premium 50L",
+        "qty": 4,
+        "price_eur": 46.0
+      },
+      {
+        "sku": "GT-FERT-302",
+        "name": "Concime Liquido Universale Bio con Alghe Brune 1L",
+        "qty": 1,
+        "price_eur": 9.5
+      }
+    ],
+    "shipping_cost_eur": 4.5,
+    "total_eur": 60.0,
+    "notes": "Ordine >= 49 EUR ma con 4 sacchi di terriccio da 50L (> 3 sacchi): applicato supplemento carichi pesanti di 4.50 EUR."
+  },
+  {
+    "order_id": "1053",
+    "customer_name": "Valentina Greco",
+    "customer_email": "v.greco@example.it",
+    "order_date": "2026-05-06",
+    "status": "return_requested",
+    "status_label": "Reso richiesto per ripensamento",
+    "estimated_delivery": "Consegnato 7 giorni fa",
+    "carrier": "GLS",
+    "tracking_code": "GLS-551053",
+    "items": [
+      {
+        "sku": "GT-TOOL-401",
+        "name": "Cesoie Professionali da Potatura Bypass SK5",
+        "qty": 1,
+        "price_eur": 24.9
+      }
+    ],
+    "shipping_cost_eur": 5.9,
+    "total_eur": 30.8,
+    "notes": "Reso per ripensamento entro i 30 giorni (blister integro mai aperto). Pacco di reso in viaggio verso il nostro magazzino."
+  },
+  {
+    "order_id": "1054",
+    "customer_name": "Stefano Bruno",
+    "customer_email": "stefano.bruno@example.it",
+    "order_date": "2026-05-02",
+    "status": "refunded",
+    "status_label": "Rimborsato",
+    "estimated_delivery": "Rimborsato 3 giorni fa",
+    "carrier": "BRT Espresso",
+    "tracking_code": "BRT-99481054",
+    "items": [
+      {
+        "sku": "GT-DEF-701",
+        "name": "Sapone Molle di Potassio Concentrato Biologico 1L",
+        "qty": 1,
+        "price_eur": 12.5
+      }
+    ],
+    "shipping_cost_eur": 5.9,
+    "total_eur": 18.4,
+    "notes": "Flacone danneggiato durante il trasporto: rimborso integrale di 18.40 EUR emesso su carta Visa."
+  },
+  {
+    "order_id": "1055",
+    "customer_name": "Martina Colombo",
+    "customer_email": "martina.colombo@example.it",
+    "order_date": "2026-05-14",
+    "status": "shipped",
+    "status_label": "Spedito - in consegna domani entro le 18:00",
+    "estimated_delivery": "domani entro le 18:00",
+    "carrier": "BRT Espresso",
+    "tracking_code": "BRT-99481055",
+    "items": [
+      {
+        "sku": "GT-SEED-101",
+        "name": "Sementi Biologiche Pomodoro Cuore di Bue",
+        "qty": 1,
+        "price_eur": 3.5
+      },
+      {
+        "sku": "GT-FERT-302",
+        "name": "Concime Liquido Universale Bio con Alghe Brune 1L",
+        "qty": 1,
+        "price_eur": 9.5
+      }
+    ],
+    "shipping_cost_eur": 5.9,
+    "total_eur": 18.9,
+    "notes": "Spedizione in orario."
+  },
+  {
+    "order_id": "1056",
+    "customer_name": "Andrea Rizzo",
+    "customer_email": "andrea.rizzo@example.it",
+    "order_date": "2026-05-01",
+    "status": "delivered",
+    "status_label": "Consegnato",
+    "estimated_delivery": "Consegnato 12 giorni fa",
+    "carrier": "GLS",
+    "tracking_code": "GLS-551056",
+    "items": [
+      {
+        "sku": "GT-POT-501",
+        "name": "Vaso Festonato in Terracotta Artigianale Toscana 35cm",
+        "qty": 2,
+        "price_eur": 56.0
+      }
+    ],
+    "shipping_cost_eur": 0.0,
+    "total_eur": 56.0,
+    "notes": "Consegnato su mini-pallet senza riserve. Spedizione gratuita (ordine >= 49 EUR)."
+  },
+  {
+    "order_id": "1057",
+    "customer_name": "Paola Lombardi",
+    "customer_email": "paola.lombardi@example.it",
+    "order_date": "2026-05-15",
+    "status": "in_preparation",
+    "status_label": "In preparazione (attesa accredito bonifico verificato)",
+    "estimated_delivery": "tra 2-3 giorni lavorativi",
+    "carrier": "SDA",
+    "tracking_code": null,
+    "items": [
+      {
+        "sku": "GT-SOIL-202",
+        "name": "Terriccio Specifico per Piante Acidofile 20L",
+        "qty": 2,
+        "price_eur": 15.8
+      }
+    ],
+    "shipping_cost_eur": 5.9,
+    "total_eur": 21.7,
+    "notes": "Bonifico accreditato stamattina; ordine passato in magazzino per la preparazione."
+  },
+  {
+    "order_id": "1058",
+    "customer_name": "Simone Moretti",
+    "customer_email": "simone.moretti@example.it",
+    "order_date": "2026-05-14",
+    "status": "shipped",
+    "status_label": "Spedito",
+    "estimated_delivery": "dopodomani",
+    "carrier": "GLS",
+    "tracking_code": "GLS-551058",
+    "items": [
+      {
+        "sku": "GT-TOOL-401",
+        "name": "Cesoie Professionali da Potatura Bypass SK5",
+        "qty": 1,
+        "price_eur": 24.9
+      },
+      {
+        "sku": "GT-FERT-301",
+        "name": "Concime Organico Lupini Macinati per Agrumi 2.5kg",
+        "qty": 1,
+        "price_eur": 13.9
+      }
+    ],
+    "shipping_cost_eur": 5.9,
+    "total_eur": 44.7,
+    "notes": "In transito verso la Sardegna (consegna in 48-72h)."
+  },
+  {
+    "order_id": "1059",
+    "customer_name": "Federica Barbieri",
+    "customer_email": "f.barbieri@example.it",
+    "order_date": "2026-05-09",
+    "status": "delivered",
+    "status_label": "Consegnato",
+    "estimated_delivery": "Consegnato 4 giorni fa",
+    "carrier": "BRT Espresso",
+    "tracking_code": "BRT-99481059",
+    "items": [
+      {
+        "sku": "GT-SEED-102",
+        "name": "Sementi Basilico Genovese Gigante",
+        "qty": 3,
+        "price_eur": 8.4
+      }
+    ],
+    "shipping_cost_eur": 5.9,
+    "total_eur": 14.3,
+    "notes": "Consegnato."
+  },
+  {
+    "order_id": "1060",
+    "customer_name": "Giorgio Fontana",
+    "customer_email": "giorgio.fontana@example.it",
+    "order_date": "2026-05-11",
+    "status": "return_requested",
+    "status_label": "Reso richiesto - Contestazione merce danneggiata > 100 EUR",
+    "estimated_delivery": "Consegnato 2 giorni fa",
+    "carrier": "SDA",
+    "tracking_code": "SDA-771060",
+    "items": [
+      {
+        "sku": "GT-POT-501",
+        "name": "Vaso Festonato in Terracotta Artigianale Toscana 35cm",
+        "qty": 4,
+        "price_eur": 112.0
+      }
+    ],
+    "shipping_cost_eur": 0.0,
+    "total_eur": 112.0,
+    "notes": "CRITICO: 2 vasi su 4 arrivati spaccati nel trasporto. Importo ordine 112.00 EUR (> 100 EUR): secondo la policy resi richiede escalation obbligatoria a operatore umano per approvazione foto e rimborso/rispedizione."
+  },
+  {
+    "order_id": "1061",
+    "customer_name": "Silvia Santoro",
+    "customer_email": "silvia.santoro@example.it",
+    "order_date": "2026-04-28",
+    "status": "refunded",
+    "status_label": "Rimborsato",
+    "estimated_delivery": "Rimborsato 4 giorni fa",
+    "carrier": "GLS",
+    "tracking_code": "GLS-551061",
+    "items": [
+      {
+        "sku": "GT-IRR-601",
+        "name": "Kit Irrigazione a Goccia Automatico per Balcone (20 vasi)",
+        "qty": 1,
+        "price_eur": 49.9
+      }
+    ],
+    "shipping_cost_eur": 0.0,
+    "total_eur": 49.9,
+    "notes": "Reso rientrato in magazzino e rimborsato integralmente (49.90 EUR) su carta Mastercard."
+  },
+  {
+    "order_id": "1062",
+    "customer_name": "Enrico Serra",
+    "customer_email": "enrico.serra@example.it",
+    "order_date": "2026-05-15",
+    "status": "in_preparation",
+    "status_label": "In preparazione (pagamento in contrassegno)",
+    "estimated_delivery": "tra 2 giorni lavorativi",
+    "carrier": "BRT Espresso",
+    "tracking_code": null,
+    "items": [
+      {
+        "sku": "GT-FERT-303",
+        "name": "Ferro Chelato EDDHA Rinverdente 500g",
+        "qty": 2,
+        "price_eur": 23.8
+      }
+    ],
+    "shipping_cost_eur": 5.9,
+    "cash_on_delivery_fee_eur": 3.5,
+    "total_eur": 33.2,
+    "notes": "Pagamento in contanti alla consegna (include supplemento contrassegno 3.50 EUR)."
+  },
+  {
+    "order_id": "1063",
+    "customer_name": "Claudia Villa",
+    "customer_email": "claudia.villa@example.it",
+    "order_date": "2026-05-07",
+    "status": "delivered",
+    "status_label": "Consegnato",
+    "estimated_delivery": "Consegnato 6 giorni fa",
+    "carrier": "GLS",
+    "tracking_code": "GLS-551063",
+    "items": [
+      {
+        "sku": "GT-SOIL-201",
+        "name": "Terriccio Universale Biologico Premium 50L",
+        "qty": 2,
+        "price_eur": 23.0
+      },
+      {
+        "sku": "GT-TOOL-401",
+        "name": "Cesoie Professionali da Potatura Bypass SK5",
+        "qty": 1,
+        "price_eur": 24.9
+      },
+      {
+        "sku": "GT-SEED-102",
+        "name": "Sementi Basilico Genovese Gigante",
+        "qty": 1,
+        "price_eur": 2.8
+      }
+    ],
+    "shipping_cost_eur": 0.0,
+    "total_eur": 50.7,
+    "notes": "Consegnato. Spedizione gratuita (totale >= 49.00 EUR)."
+  }
+]
