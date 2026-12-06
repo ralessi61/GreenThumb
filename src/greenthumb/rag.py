@@ -26,8 +26,9 @@ chunks = splitter.split_documents(docs)
 
 # Indexing
 vectorstore = Chroma.from_documents(
-    documents=chunks, embedding=OpenAIEmbeddings(model="text-embedding-3-small"),
-    collection_metadata={"hnsw:space": "cosine"}
+    documents=chunks,
+    embedding=OpenAIEmbeddings(model="text-embedding-3-small"),
+    collection_metadata={"hnsw:space": "cosine"},
 )
 
 print(
