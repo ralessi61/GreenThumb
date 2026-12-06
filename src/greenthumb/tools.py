@@ -10,11 +10,13 @@ from greenthumb.rag import format_chunks, retrieve_from_kb
 logger = get_logger("tools")
 
 retrieved_sources_in_turn: list[str] = []
+turn_state: dict[str, bool] = {"escalated": False}
 
 
 def reset_turn_sources() -> None:
     """Clear sources collected during the previous agent turn."""
     retrieved_sources_in_turn.clear()
+    turn_state["escalated"] = False
 
 
 def sanitize_input(query: str) -> str:
@@ -76,7 +78,7 @@ def escalate_to_human(reason: str, order_id: str = "N/A") -> str:
 
     log_message = f"Escalation requested: Reason: {sanitized_reason}, Order ID: {sanitized_order_id}"
     logger.info(log_message)
-
+    turn_state["escalated"] = True
     return (
         f"Your request has been forwarded to a human agent. "
         f"Reason: {sanitized_reason}, Order ID: {sanitized_order_id}"

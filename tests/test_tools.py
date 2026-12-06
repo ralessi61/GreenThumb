@@ -55,13 +55,17 @@ def test_search_catalog_kb_retrieves_relevant_source() -> None:
 def test_search_catalog_kb_filters_out_of_scope_query() -> None:
     """Out-of-scope queries return no chunks above threshold and record no sources."""
     reset_turn_sources()
-    output = search_catalog_kb.invoke("Quale scheda grafica GPU NVIDIA comprare per PyTorch?")
+    output = search_catalog_kb.invoke(
+        "Quale scheda grafica GPU NVIDIA comprare per PyTorch?"
+    )
     assert output == "No results found."
     assert retrieved_sources_in_turn == []
 
 
 def test_escalate_to_human_returns_confirmation() -> None:
     """escalate_to_human returns a confirmation containing the sanitized reason and order ID."""
-    output = escalate_to_human.invoke({"reason": "Order stuck 8 days", "order_id": "1050"})
+    output = escalate_to_human.invoke(
+        {"reason": "Order stuck 8 days", "order_id": "1050"}
+    )
     assert "human agent" in output.lower()
     assert "1050" in output

@@ -56,8 +56,7 @@ def retrieve_from_kb(query: str, k: int = 3) -> list[dict]:
     ]
 
     print(
-        f"  Retrieved: {len(filtered)}/{k} chunk "
-        f"(scores: {[f'{s:.2f}' for _, s in results]})"
+        f"  Retrieved: {len(filtered)}/{k} chunk (scores: {[f'{s:.2f}' for _, s in results]})"
     )
     return filtered
 

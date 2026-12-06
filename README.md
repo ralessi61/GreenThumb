@@ -33,6 +33,7 @@ The `tests/` directory contains the `pytest` suite covering Pydantic validation,
 - `tests/test_models.py`: validates `ChatRequest` (default `user_id="guest"`, whitespace stripping, truncation, blank rejection) and `AgentResponse` (`confidence="low"` enforcing `needs_human=True`).
 - `tests/test_memory.py`: verifies `SessionManager` lifecycle, token-based `trim_messages` budget compliance (`start_on="human"`), and JSON serialization.
 - `tests/test_tools.py`: verifies `sanitize_input`, `get_order_status` (`1042`, `#1042` with SQL injection payload, missing `9999`), `search_catalog_kb` (in-domain source tracking and out-of-scope threshold filtering), and `escalate_to_human`.
+- `tests/test_agent.py`: end-to-end integration tests for `ask_greenthumb_agent` covering composite multi-tool orchestration (`1042` + tulip bulbs), multi-turn STM session memory, human escalation (`1050`), and out-of-scope guardrails.
 
 Run the full suite (requires a valid `OPENAI_API_KEY` in `.env` for the RAG tests in `test_tools.py`):
 
