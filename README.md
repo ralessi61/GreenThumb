@@ -24,3 +24,30 @@ ruff format .
    ```
 Start with k=3 (or 4) to balance recall and token budget in the ReAct loop, then evaluate it with RAGAS in Step 8 —
 if LLMContextRecall is below 0.80, increase k from 3 to 5 (or add a reranker), demonstrating a metrics-driven approach.
+
+### Running Tests
+
+The `tests/` directory contains the `pytest` suite covering Pydantic validation, Short-Term Memory trimming, and the LangChain tools (order lookup, RAG retrieval with cosine threshold, input sanitization, and human escalation):
+
+- `tests/conftest.py`: configures `src/` on `sys.path` and shared fixtures (`session_manager`).
+- `tests/test_models.py`: validates `ChatRequest` (default `user_id="guest"`, whitespace stripping, truncation, blank rejection) and `AgentResponse` (`confidence="low"` enforcing `needs_human=True`).
+- `tests/test_memory.py`: verifies `SessionManager` lifecycle, token-based `trim_messages` budget compliance (`start_on="human"`), and JSON serialization.
+- `tests/test_tools.py`: verifies `sanitize_input`, `get_order_status` (`1042`, `#1042` with SQL injection payload, missing `9999`), `search_catalog_kb` (in-domain source tracking and out-of-scope threshold filtering), and `escalate_to_human`.
+
+Run the full suite (requires a valid `OPENAI_API_KEY` in `.env` for the RAG tests in `test_tools.py`):
+
+```bash
+.\venv\Scripts\pytest.exe -v -W ignore
+```
+
+With the virtual environment activated, simply run `pytest -v -W ignore`. `-W ignore`: 
+On Python 3.14 + third-party dependencies (deepeval, langsmith, chromadb) `asyncio.iscoroutinefunction` was marked as deprecated 
+(it will be removed in Python 3.16), but deepeval , langsmith and chromadb still call it internally.
+langchain-community: warns about the upcoming migration to standalone packages (e.g. `langchain-chroma`).
+The -W ignore flag suppresses these warnings, which are not relevant to the tests.
+
+Run only offline unit tests (no API calls):
+
+```bash
+.\venv\Scripts\pytest.exe -v -W ignore tests/test_models.py tests/test_memory.py
+```
