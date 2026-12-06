@@ -20,5 +20,7 @@ pip install -r requirements.txt
    ```
 ruff check .   
 ruff format --check src
+ruff format .
    ```
-
+Start with k=3 (or 4) to balance recall and token budget in the ReAct loop, then evaluate it with RAGAS in Step 8 —
+if LLMContextRecall is below 0.80, increase k from 3 to 5 (or add a reranker), demonstrating a metrics-driven approach.
