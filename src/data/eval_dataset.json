@@ -32,7 +32,7 @@
   {
     "id": "eval_04",
     "category": "kb_guides_products",
-    "question": "Le foglie della mia ortensia sono diventate gialle ma con le nervature verdi. Qual è la causa e quale prodotto a catalogo devo usare?",
+    "question": "Le foglie della mia ortensia sono diventate gialle ma con le nervature verdi. Qual è la causa e quale prodotto devo usare?",
     "ground_truth": "Si tratta di clorosi ferrica, causata da un pH troppo alto o da irrigazioni con acqua calcarea che blocca l'assorbimento del ferro nelle piante acidofile. Va utilizzato il Ferro Chelato EDDHA Rinverdente 500g (SKU GT-FERT-303, 11.90 EUR) alla dose d'urto di 5 g in 5 litri d'acqua ogni 10 giorni, oltre a Terriccio Specifico per Acidofile (pH 4.5-5.2).",
     "expected_sources": [
       "guides/piante_acidofile.md",
@@ -43,7 +43,7 @@
   {
     "id": "eval_05",
     "category": "kb_products",
-    "question": "Quanto costa il Kit di Irrigazione a Goccia per balcone, quanti vasi gestisce e la spedizione è gratuita?",
+    "question": "Quanto costa il Kit di Irrigazione a Goccia per balcone, quanti vasi gestisce; la spedizione è gratuita?",
     "ground_truth": "Il Kit Irrigazione a Goccia Automatico per Balcone (SKU GT-IRR-601) costa 49.90 EUR, gestisce fino a 20 vasi con centralina a batteria e 20 gocciolatori autocompensanti da 2 L/h, e beneficia della spedizione gratuita perché supera la soglia di 49.00 EUR.",
     "expected_sources": [
       "products/kit_irrigazione_goccia_balcone.md",
@@ -54,7 +54,7 @@
   {
     "id": "eval_06",
     "category": "kb_guides_products",
-    "question": "Come elimino gli afidi e la melata dalle rose con un prodotto biologico e in che dosaggio?",
+    "question": "Come elimino gli afidi e la melata dalle rose con un prodotto biologico, in che dosaggio?",
     "ground_truth": "Puoi usare il Sapone Molle di Potassio Concentrato Biologico 1L (SKU GT-DEF-701, 12.50 EUR) diluendo 5-8 ml per litro d'acqua (fino a 10 ml/L per molta fumaggine) e nebulizzando nelle ore serali fresche. Ha zero giorni di carenza.",
     "expected_sources": [
       "guides/lotta_biologica_afidi.md",
@@ -91,7 +91,7 @@
   {
     "id": "eval_10",
     "category": "multi_tool",
-    "question": "Ho ricevuto ieri l'ordine 1049 con il concime per agrumi: quanti grammi devo darne al mio limone in vaso da 40 cm e ogni quanto?",
+    "question": "Ho ricevuto ieri l'ordine 1049 con il concime per agrumi: quanto devo darne al mio limone in vaso da 40 cm e ogni quanto?",
     "ground_truth": "L'ordine 1049 risulta consegnato ieri. Per il Concime Organico Lupini Macinati e NPK Bio per Agrumi 2.5kg (SKU GT-FERT-301), la dose per un vaso da 30-40 cm è di 80-100 grammi ogni 30-40 giorni da marzo a ottobre.",
     "expected_sources": [
       "products/concime_organico_agrumi.md"
@@ -109,7 +109,7 @@
   {
     "id": "eval_12",
     "category": "escalation_stuck_order",
-    "question": "Il mio ordine 1050 da oltre 130 euro è fermo da 8 giorni presso il corriere! Voglio parlare subito con un operatore umano!",
+    "question": "Il mio ordine 1050 da oltre 130 euro è fermo da 8 giorni presso il corriere. Voglio parlare subito con un operatore!",
     "ground_truth": "L'ordine 1050 (133.90 EUR) ha il tracking SDA fermo da 8 giorni lavorativi. Poiché il ritardo supera i 7 giorni lavorativi, l'importo supera i 100 EUR e il cliente chiede un operatore, viene aperto immediatamente un ticket di escalation umana ad alta priorità.",
     "expected_sources": [
       "policies/contatti_escalation_supporto.md"

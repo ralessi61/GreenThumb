@@ -1,10 +1,12 @@
-# GreenThumb
+# GreenThumb Marketplace — AI Customer Support Assistant
 
-## GreenThumb is a AI application designed to help gardening enthusiasts track their plants, manage watering schedules, and share tips with a community of fellow gardeners.
+Conversational ReAct AI assistant for **GreenThumb Marketplace**, an e-commerce store specialized in gardening supplies (seeds, bulbs, tools, pots, soils, and fertilizers). Built with **LangChain**, **LiteLLM**, **ChromaDB**, **Pydantic**, **FastAPI**, **RAGAS**, and **DeepEval**.
+
 ### Features
-- Plant tracking: Add and manage your plants with detailed information.
-- Watering schedules: Set reminders for watering your plants based on their specific needs.
-- Community sharing: Share tips, photos, and experiences with other gardeners.
+- **Seasonal Agronomic Advice & Product Q&A**: technical support on catalog items and cultivation guides via RAG over 32 Markdown documents.
+- **Order Tracking, Shipping, Returns & Refunds**: real-time order lookup (`orders.json`) combined with company shipping and return policies.
+- **Automatic Human Escalation**: seamless handoff to a human Customer Care operator for critical issues, high-value claims, or out-of-scope requests.
+- **Production-Ready Architecture**: FastAPI local deployment, explicit STM/LTM memory, Pydantic-validated JSON structured output, and quantitative evaluation with RAGAS and DeepEval.
 
 ### Installation
 To set up the GreenThumb application locally, follow these steps:
