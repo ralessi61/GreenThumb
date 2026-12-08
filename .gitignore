@@ -12,5 +12,9 @@ logs/
 !.env.example
 .idea/
 .vscode/
+.pytest_cache/
+.deepeval/
+chroma_db/
 src/data/eval_results.json
+
 

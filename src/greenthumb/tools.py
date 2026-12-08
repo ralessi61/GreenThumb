@@ -40,11 +40,11 @@ def search_catalog_kb(query: str) -> str:
         return "Invalid query."
 
     # FIRST VERSION
-    #chunks = retrieve_from_kb(sanitized_query, k=3)
+    # chunks = retrieve_from_kb(sanitized_query, k=3)
 
     # Increased from k=3 to k=5 after RAGAS evaluation showed missed chunks on queries.
     # The above fix with the prompt adijusted to include more context, better RAGAS results.
-    chunks = retrieve_from_kb(sanitized_query, k=5)    
+    chunks = retrieve_from_kb(sanitized_query, k=5)
     if not chunks:
         return "No results found."
     for c in chunks:
