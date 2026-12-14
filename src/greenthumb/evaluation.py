@@ -11,32 +11,47 @@ from ragas.embeddings import LangchainEmbeddingsWrapper
 from ragas.llms import LangchainLLMWrapper
 from ragas.metrics import Faithfulness, LLMContextRecall, ResponseRelevancy
 
-from greenthumb.agent import ask_greenthumb_agent
+from greenthumb.agent import ask_greenthumb_agent_with_contexts
 from greenthumb.logging_config import get_logger
-from greenthumb.tools import retrieved_contexts_in_turn
 
 load_dotenv()
 logger = get_logger("evaluation")
 
 
 def load_eval_dataset() -> list[dict]:
-    """Load the 15 evaluation test cases from eval_dataset.json."""
+    """Load the 15 evaluation test cases from src/data/eval_dataset.json.
+
+    Returns:
+        list[dict]: Evaluation dataset entries with question, ground_truth, and expected flags.
+    """
     target = Path(__file__).parents[1] / "data" / "eval_dataset.json"
     with open(target, "r", encoding="utf-8") as f:
         return json.load(f)
 
 
 def collect_agent_results(eval_dataset: list[dict]) -> list[dict]:
-    """Query the Greenthumb agent with each test case and collect results."""
+    """Query the GreenThumb agent on each test case and collect answers and real contexts.
+
+    Args:
+        eval_dataset: List of evaluation case dictionaries loaded from JSON.
+
+    Returns:
+        list[dict]: Collected per-case answers, genuine retrieved contexts (never ground_truth),
+            and escalation predictions.
+    """
     baseline_results = []
     for i, item in enumerate(eval_dataset, 1):
         print(f"[{i}/{len(eval_dataset)}] {item['question'][:50]}...")
-        response, _ = ask_greenthumb_agent(item["question"])
+        # CodeReview: read per-turn contexts directly from the isolated ContextVar return value
+        # and NEVER fall back to [item["ground_truth"]] (which caused data leakage in RAGAS).
+        response, _, turn_contexts = ask_greenthumb_agent_with_contexts(
+            item["question"]
+        )
         baseline_results.append(
             {
                 "question": item["question"],
                 "answer": response.answer,
-                "contexts": list(retrieved_contexts_in_turn) or [item["ground_truth"]],
+                "contexts": turn_contexts,
                 "ground_truth": item["ground_truth"],
                 "needs_human": response.needs_human,
                 "expected_needs_human": item["expected_needs_human"],
@@ -46,7 +61,14 @@ def collect_agent_results(eval_dataset: list[dict]) -> list[dict]:
 
 
 def run_deepeval_evaluation(results: list[dict]) -> dict[str, float]:
-    """Run DeepEval AnswerRelevancyMetric on the collected results."""
+    """Run DeepEval AnswerRelevancyMetric across all collected evaluation results.
+
+    Args:
+        results: Collected agent evaluation records.
+
+    Returns:
+        dict[str, float]: Mean AnswerRelevancy score and pass rate above threshold 0.7.
+    """
     relevancy_metric = AnswerRelevancyMetric(threshold=0.7, model="gpt-4o-mini")
     scores: list[float] = []
     passed = 0
@@ -71,8 +93,27 @@ def run_deepeval_evaluation(results: list[dict]) -> dict[str, float]:
     }
 
 
-def run_ragas_evaluation(results: list[dict]) -> dict:
-    """Run RAGAS evaluation on the collected results."""
+def run_ragas_evaluation(results: list[dict]) -> dict[str, float | int]:
+    """Run RAGAS metrics strictly on cases that produced genuine retrieved contexts.
+
+    Cases without any tool/KB retrieval (e.g., pure out-of-scope refusals) are excluded
+    from Faithfulness and LLMContextRecall so synthetic ground-truth fallbacks cannot
+    inflate RAGAS scores; those cases are evaluated via compute_escalation_accuracy().
+
+    Args:
+        results: Collected agent evaluation records.
+
+    Returns:
+        dict[str, float | int]: Aggregated RAGAS metrics and the count of evaluated cases.
+    """
+    # CodeReview: exclude cases with empty contexts instead of injecting ground_truth as context.
+    rag_results = [r for r in results if r["contexts"]]
+    logger.info(
+        "Running RAGAS evaluation on %d/%d cases with real retrieved contexts...",
+        len(rag_results),
+        len(results),
+    )
+
     evaluator_llm = LangchainLLMWrapper(ChatOpenAI(model="gpt-4o-mini", temperature=0))
     evaluator_embeddings = LangchainEmbeddingsWrapper(
         OpenAIEmbeddings(model="text-embedding-3-small")
@@ -85,7 +126,7 @@ def run_ragas_evaluation(results: list[dict]) -> dict:
             retrieved_contexts=r["contexts"],
             reference=r["ground_truth"],
         )
-        for r in results
+        for r in rag_results
     ]
     ragas_dataset = EvaluationDataset(samples=samples)
 
@@ -96,6 +137,7 @@ def run_ragas_evaluation(results: list[dict]) -> dict:
         embeddings=evaluator_embeddings,
     )
     return {
+        "evaluated_cases": len(rag_results),
         "faithfulness": round(float(np.nanmean(scores["faithfulness"])), 3),
         "answer_relevancy": round(float(np.nanmean(scores["answer_relevancy"])), 3),
         "context_recall": round(float(np.nanmean(scores["context_recall"])), 3),
@@ -103,16 +145,23 @@ def run_ragas_evaluation(results: list[dict]) -> dict:
 
 
 def compute_escalation_accuracy(results: list[dict]) -> float:
-    """Compute fraction of cases where needs_human matches expected_needs_human."""
+    """Compute fraction of cases where needs_human matches expected_needs_human.
+
+    Args:
+        results: Collected agent evaluation records.
+
+    Returns:
+        float: Escalation classification accuracy in [0.0, 1.0].
+    """
     correct = sum(1 for r in results if r["needs_human"] == r["expected_needs_human"])
     return round(correct / len(results), 3)
 
 
 if __name__ == "__main__":
-    eval_dataset = load_eval_dataset()  # read the 15 test cases from eval_dataset.json
+    eval_dataset = load_eval_dataset()
     results = collect_agent_results(eval_dataset)
-    deepeval_scores = run_deepeval_evaluation(results)  # 3
-    ragas_scores = run_ragas_evaluation(results)  # 3. pass results to RAGAS
+    deepeval_scores = run_deepeval_evaluation(results)
+    ragas_scores = run_ragas_evaluation(results)
     escalation_accuracy = compute_escalation_accuracy(results)
 
     summary = {

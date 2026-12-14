@@ -1,3 +1,5 @@
+import os
+import threading
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -6,44 +8,76 @@ from langchain_core.documents import Document
 from langchain_openai import OpenAIEmbeddings
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
+from greenthumb.logging_config import get_logger
+
 load_dotenv()
-# Load the Markdown knowledge base bundled with the project.
-knowledge_base = Path(__file__).parents[1] / "data" / "kb"
-docs = [
-    Document(
-        page_content=path.read_text(encoding="utf-8"),
-        metadata={
-            "topic": path.stem,
-            "source": path.relative_to(knowledge_base).as_posix(),
-        },  # so we have "guides/bulbi_autunnali.md"
-    )
-    for path in knowledge_base.rglob("*.md")
-]
+logger = get_logger("rag")
 
-# Chunking
-splitter = RecursiveCharacterTextSplitter(chunk_size=500, chunk_overlap=80)
-chunks = splitter.split_documents(docs)
+# CodeReview: read threshold and embedding model from environment instead of hardcoding.
+SCORE_THRESHOLD = float(os.getenv("SCORE_THRESHOLD", "0.30"))
+EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "text-embedding-3-small")
 
-# Indexing
-vectorstore = Chroma.from_documents(
-    documents=chunks,
-    embedding=OpenAIEmbeddings(model="text-embedding-3-small"),
-    collection_metadata={"hnsw:space": "cosine"},
-)
-
-print(
-    f"Knowledge base ready — {len(chunks)} chunks indexed in {vectorstore._collection.count()} vectors."
-)
+# CodeReview: avoid indexing and calling OpenAI embeddings at module import-time.
+# Use thread-safe lazy initialization via get_vectorstore() instead.
+_vectorstore: Chroma | None = None
+_vectorstore_lock = threading.Lock()
 
 
-SCORE_THRESHOLD = 0.3
+def get_vectorstore() -> Chroma:
+    """Lazily load, chunk, and index the Markdown knowledge base into ChromaDB.
+
+    Returns:
+        Chroma: The initialized cosine-space ChromaDB vector store instance.
+    """
+    global _vectorstore  # CodeReview: lazy singleton cache avoids re-embedding on import
+    if _vectorstore is not None:
+        return _vectorstore
+
+    with _vectorstore_lock:
+        if _vectorstore is not None:
+            return _vectorstore
+
+        knowledge_base = Path(__file__).parents[1] / "data" / "kb"
+        docs = [
+            Document(
+                page_content=path.read_text(encoding="utf-8"),
+                metadata={
+                    "topic": path.stem,
+                    "source": path.relative_to(knowledge_base).as_posix(),
+                },
+            )
+            for path in knowledge_base.rglob("*.md")
+        ]
+
+        splitter = RecursiveCharacterTextSplitter(chunk_size=500, chunk_overlap=80)
+        chunks = splitter.split_documents(docs)
+
+        _vectorstore = Chroma.from_documents(
+            documents=chunks,
+            embedding=OpenAIEmbeddings(model=EMBEDDING_MODEL),
+            collection_metadata={"hnsw:space": "cosine"},
+        )
+        # CodeReview: use structured logger instead of print() side-effects at import-time.
+        logger.info(
+            "Knowledge base ready — %d chunks indexed in %d vectors.",
+            len(chunks),
+            _vectorstore._collection.count(),
+        )
+        return _vectorstore
 
 
-def retrieve_from_kb(query: str, k: int = 3) -> list[dict]:
-    """Retrieve the most relevant chunks from the knowledge base."""
-    results = vectorstore.similarity_search_with_relevance_scores(query, k=k)
-    # querying Chroma with k=4 vectordb gives back 4 chunk, with a score between 0 and 1, where 1 is the most similar.
-    # We filter out chunks with a score below SCORE_THRESHOLD.
+def retrieve_from_kb(query: str, k: int = 5) -> list[dict]:
+    """Retrieve the most relevant chunks from the knowledge base above SCORE_THRESHOLD.
+
+    Args:
+        query: Natural-language search query.
+        k: Maximum number of candidate chunks to retrieve before threshold filtering.
+
+    Returns:
+        list[dict]: Filtered chunk dictionaries with text, topic, similarity, and source.
+    """
+    store = get_vectorstore()  # CodeReview: lazy access to vector store
+    results = store.similarity_search_with_relevance_scores(query, k=k)
     filtered = [
         {
             "text": doc.page_content,
@@ -55,14 +89,24 @@ def retrieve_from_kb(query: str, k: int = 3) -> list[dict]:
         if score >= SCORE_THRESHOLD
     ]
 
-    print(
-        f"  Retrieved: {len(filtered)}/{k} chunk (scores: {[f'{s:.2f}' for _, s in results]})"
+    logger.debug(
+        "Retrieved %d/%d chunks (scores: %s)",
+        len(filtered),
+        k,
+        [f"{s:.2f}" for _, s in results],
     )
     return filtered
 
 
 def format_chunks(chunks: list[dict]) -> str:
-    """Format retrieved chunks into a readable context string with source paths."""
+    """Format retrieved chunks into a readable context string with source paths.
+
+    Args:
+        chunks: List of retrieved chunk dictionaries returned by retrieve_from_kb.
+
+    Returns:
+        str: Concatenated text blocks prefixed with source, topic, and similarity score.
+    """
     return "\n\n".join(
         f"[Source: {c['source']} | Topic: {c['topic']} | Similarity: {c['similarity']:.2f}]\n{c['text']}"
         for c in chunks
