@@ -21,20 +21,7 @@ Il sistema risponde a tre esigenze operative principali:
 
 ## 2. Architettura ReAct e Tool
 
-```mermaid
-flowchart LR
-    C["Client / Swagger / Colab"] --> API["FastAPI (api.py)<br/>POST /chat, GET /history, GET /health"]
-    API -->|"asyncio.to_thread + timeout 30s"| AG["ReAct Agent (agent.py)<br/>gpt-4o (temp=0)"]
-    STM["SessionManager STM (memory.py)<br/>trim_messages + tiktoken (800 tok)"] <--> AG
-    AG --> T1["search_catalog_kb<br/>ChromaDB cosine (k=5, thr=0.30)"]
-    AG --> T2["get_order_status<br/>orders.json (22 ordini)"]
-    AG --> T3["escalate_to_human<br/>ticket + turn_state['escalated']=True"]
-    AG -->|"JSON non valido?"| FB["LiteLLM Fallback<br/>gpt-4o-mini json_object"]
-    AG --> GD["Guardrail Deterministici<br/>filtro sources + force needs_human"]
-    FB --> GD
-    GD --> OUT["AgentResponse (Pydantic)<br/>answer, confidence, sources, needs_human"]
-    OUT --> API
-```
+![Architettura ReAct — GreenThumb Marketplace](images/architettura_react_greenthumb.jpg)
 
 ### I 3 Tool Implementati (`src/greenthumb/tools.py`)
 1. **`search_catalog_kb(query: str)`**: esegue la sanitizzazione dell'input, interroga ChromaDB (`k=5`, soglia di similarità `0.30`), traccia in liste di turno i percorsi reali (`retrieved_sources_in_turn`) e i testi dei chunk (`retrieved_contexts_in_turn`) e restituisce i passaggi formattati con intestazione `Source:`.
